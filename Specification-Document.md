@@ -1,5 +1,3 @@
-This is the specification document for the event calendar. It is a living document that will be updated as I go along.
-
 Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf.org/html/rfc5545). It attempts to provide enough event functionality to work with standard calendaring programs like Google Calendar, Apple Calendar and Microsoft Outlook. 
 
 ### Table of Contents
