@@ -927,7 +927,7 @@ Similarly, say a workorder has been set to repeat daily for 4 days. Once the 4 i
 1. Yearly freq with multiple months and occurrence days
 
 
-###Date Field Validation
+### Kendo Date Field Validation
 
 States:
 
@@ -944,10 +944,4 @@ States:
 | valid -> valid     | kendo change      |                                  | input != '', kendo !== null              | Update recurrence
 
 **Blur fires before kendo change...kendo value will not have been updated  yet in the blur handler**
-
-### Why can't I have individual fields set their own values in the recurrence model?
-
-Because a change to an individual field may cause error conditions in other fields.
-
-For example: changing freq from 'never' to a value like 'daily' changes dtStart from not required to required. An error will be displayed indicating dtStart is now required. When the user corrects the error, dtStart will only update its own property...freq will not be updated. The html select menu for freq will show 'daily', but the freq property in the recurrence model will still be set to '' because an error was encountered when the system tried to set the freq property.
 
