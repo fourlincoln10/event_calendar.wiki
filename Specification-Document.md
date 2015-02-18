@@ -1,6 +1,6 @@
-This document explains how IntellAsset implements calendar events. The only calendar events that are of concern in IntellAsset at this point are repeating workorders. Nonetheless, I have attempted to generalize how calendar events are handled so this module can (hopefully) be used in future projects.
+This is the specification document for the event calendar. It is a living document that will be updated as I go along.
 
-Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/html/rfc5545). It attempts to provide enough functionality to work with standard calendaring programs like Google Calendar, Apple Calendar and Microsoft Outlook. 
+Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf.org/html/rfc5545). It attempts to provide enough event functionality to work with standard calendaring programs like Google Calendar, Apple Calendar and Microsoft Outlook. 
 
 ### Table of Contents
 
@@ -43,7 +43,7 @@ Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/ht
 ### Event Property Summary
 | Prop                            | Type                | Required                   | Constraints                                           | Example
 | ------------------------------- | ------------------- | ---------------------------| ----------------------------------------------------- | ------------------- 
-| [uid](#uid)                     | string              | Required                   | A UUID with "@domain" appended to it                  | "c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com"
+| [uid](#uid)                     | string              | Required                   | A UUID with "@domain" appended to it                  | "c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com"
 | [recurrence-id](#recurrence-id) | date-time           | Required for instance only | Must include tzid                                     | ICAL representation: RECURRENCE-ID;TZID=America/Los_Angeles:20141102T090000
 | [created](#created)             | date-time           | Required                   | An ISO date-time string                               | "2014-11-01T17:00:00Z"
 | [last-modified](#last-modified) | date-time           | Required                   | An ISO date-time string                               | "2014-11-01T17:00:00Z"
@@ -71,7 +71,7 @@ Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/ht
       "vevents" : [
         [ "vevent",
           [
-            ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com"],
+            ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com"],
             ["sequence", {}, "integer", 0],
             ["created", {}, "date-time", "2014-11-01T08:00:00Z"],
             ["last-modified", {}, "date-time", "2014-11-01T17:00:00Z"],
@@ -107,7 +107,7 @@ Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/ht
         ],
         [ "vevent",
           [
-            ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com"],
+            ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com"],
             ["sequence", {}, "integer", 0],
             ["created", {}, "date-time", "2014-11-01T09:30:00Z"],
             ["last-modified", {}, "date-time", "2014-11-01T09:30:00Z"],
@@ -131,11 +131,11 @@ Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/ht
 ### iCal Example
 
     BEGIN:VCALENDAR
-    PRODID:-//Scripted Motion//IntellAsset//EN
+    PRODID:-//Scripted Motion//EventCalendar//EN
     VERSION:2.0
     CALSCALE:GREGORIAN
     BEGIN:VEVENT
-    UID:c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com
+    UID:c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com
     SEQUENCE:0
     CREATED:20141101T080000Z
     LAST-MODIFIED:20141101T170000Z
@@ -148,7 +148,7 @@ Note: IntellAsset does not implement all of [RFC 5545](https://tools.ietf.org/ht
     DTSTAMP:20150124T155214Z
     END:VEVENT
     BEGIN:VEVENT
-    UID:c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com
+    UID:c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com
     SEQUENCE:0
     CREATED:20141101T093000Z
     LAST-MODIFIED:20141101T093000Z
@@ -168,7 +168,7 @@ Type: String
 
 Constraints: Required field. Must be a UUID with "@domain" appended to it.
 
-Example: c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com
+Example: c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com
 
 
 #### RECURRENCE-ID
@@ -213,7 +213,7 @@ Example: "2014-11-01T17:00:00Z"
 
 
 #### DTSTAMP
-Description: We don't specify a METHOD in IntellAsset, so dtstamp is equivalent to last-modified.
+Description: We don't specify a METHOD right now, so dtstamp is equivalent to last-modified.
 
 Type: date-time
 
@@ -597,7 +597,7 @@ The only time "this instance only" should not be available is when the changes o
 *  ```
     [ "vevent",
       [
-        ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@intellasset.com"],
+        ["uid", {}, "text", "c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com"],
         ["sequence", {}, "integer", 0],
         ["created", {}, "date-time", "2014-11-01T17:00:00Z"],
         ["last-modified", {}, "date-time", "2014-11-01T18:30:00Z"],
