@@ -1,1 +1,1 @@
-Welcome to the event_calendar wiki!
+Welcome to the Event Calendar wiki. The only documentation at this point is the specification document. The spec doc gives a detailed look into the inner workings of the event calendar from a developer's perspective.
