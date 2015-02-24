@@ -43,9 +43,9 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
 | ------------------------------- | ------------------- | ---------------------------| ----------------------------------------------------- | ------------------- 
 | [uid](#uid)                     | string              | Required                   | A UUID with "@domain" appended to it                  | "c8f7f2fd-4216-4e3b-8e38-c17190472651@domain.com"
 | [recurrence-id](#recurrence-id) | date-time           | Required for instance only | Must include tzid                                     | ICAL representation: RECURRENCE-ID;TZID=America/Los_Angeles:20141102T090000
-| [created](#created)             | date-time           | Required                   | An ISO date-time string                               | "2014-11-01T17:00:00Z"
-| [last-modified](#last-modified) | date-time           | Required                   | An ISO date-time string                               | "2014-11-01T17:00:00Z"
-| [dtstamp](#dtstamp)             | date-time           | Required                   | An ISO date-time string                               | "2014-11-01T17:00:00Z"
+| [created](#created)             | date-time           | Required                   | An ISO UTC date-time string                           | "2014-11-01T17:00:00Z"
+| [last-modified](#last-modified) | date-time           | Required                   | An ISO UTC date-time string                           | "2014-11-01T17:00:00Z"
+| [dtstamp](#dtstamp)             | date-time           | Required                   | An ISO UTC date-time string                           | "2014-11-01T17:00:00Z"
 | [sequence](#sequence)           | integer             | Required                   | >= 0                                                  | 0                   
 | [freq](#freq)                   | string              | Optional                   | One of: daily,weekly,monthly,yearly                   | "daily"             
 | [interval](#interval)           | integer             | Optional                   | >= 1                                                  | 2                   
