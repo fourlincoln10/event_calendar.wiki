@@ -861,6 +861,14 @@ Test updating a non-repeating property of "this and future" occurrences on the f
 
 * Delete the database document
 
+#### Design Decisions
+
+#### Always show UI Prompt
+
+* When editing an exception event, changes to dtstart, dtend, summary and description are normally applied directly to the exception event without prompting the user. Changes to repeat properties are ignored. The user has to edit a non-exception occurrence in order to modify repeat settings or apply changes that affect other occurrences. This is not a big deal when, for example, editing an event that repeats every day for a week, but what about an event that repeats annually? The user would have to find a non-exception event by going paging through the years in the calendar view to find one. This is even harder to deal with when editing an event outside of the calendar view e.g. a workorder in Intellasset. the user would have to find a related workorder in order to make changes to the repeat settings or to properties affecting other occurrences.
+
+* The solution is to always display the UI prompt asking the user where to apply changes even when editing an exception.
+
 ### Old Stuff
 
 **Q: What if there's a power outage and the script doesn't run for a few days**
