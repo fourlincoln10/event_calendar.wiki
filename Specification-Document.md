@@ -36,6 +36,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
     1. [This and future] (#this-and-future)
     1. [All occurrences] (#all-occurrences)
 1. [Updating A Repeating Event Test Scenarios] (#updating-a-repeating-event-test-scenarios)
+1. [Design Decisions] (#design-decisions)
 
 
 ### Event Property Summary
@@ -861,7 +862,7 @@ Test updating a non-repeating property of "this and future" occurrences on the f
 
 * Delete the database document
 
-#### Design Decisions
+### Design Decisions
 
 #### Always show UI Prompt
 
@@ -952,4 +953,3 @@ States:
 | valid -> valid     | kendo change      |                                  | input != '', kendo !== null              | Update recurrence
 
 **Blur fires before kendo change...kendo value will not have been updated  yet in the blur handler**
-
