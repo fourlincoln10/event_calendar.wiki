@@ -395,6 +395,7 @@ Description: The date-time of the last occurrence
 Type: ISO-8601 date-time string
 
 Constraints:
+* The timezone must be UTC
 * It must occur after the DTSTART property  
 * It must not be specified with the COUNT recurrence part  
 * If neither UNTIL nor COUNT is specified, the recurrence MUST be treated as infinitely recurring.  
