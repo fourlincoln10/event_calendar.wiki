@@ -394,12 +394,12 @@ Description: The date-time of the last occurrence
 
 Type: ISO-8601 date-time string
 
-Constraints: 
-* It must occur after the dtStart property  
+Constraints:
+* It must occur after the DTSTART property  
 * It must not be specified with the COUNT recurrence part  
 * If neither UNTIL nor COUNT is specified, the recurrence MUST be treated as infinitely recurring.  
 
-Example: "2014-02-05T09:54:57"
+Example: "2015-04-30T09:00Z"
 
 
 #### EXDATE
