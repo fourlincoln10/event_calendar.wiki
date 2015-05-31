@@ -67,6 +67,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
     {
       "_id" : "5899182e1e1157919349134db9005873",
       "_rev" : "1-2bc7c31235b0091946e066b217147aff",
+      "type" : "event",
       "vevents" : [
         [ "vevent",
           [
