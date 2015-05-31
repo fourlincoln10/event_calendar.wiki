@@ -126,7 +126,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
           []
         ]
       ]
-    };
+    }
 
 ### iCal Example
 
