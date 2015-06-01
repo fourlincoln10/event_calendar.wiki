@@ -75,6 +75,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
             ["sequence", {}, "integer", 0],
             ["created", {}, "date-time", "2014-11-01T08:00:00Z"],
             ["last-modified", {}, "date-time", "2014-11-01T17:00:00Z"],
+            ["dtstamp", {}, "date-time", "2014-11-01T17:00:01Z"],
             ["dtstart",
               {"tzid" : "America/Los_Angeles"},
               "date-time",
@@ -85,6 +86,8 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
               "date-time",
               "2014-11-01T10:00:00"
             ],
+            ["summary", {}, "text", "Event summary"],
+            ["description", {}, "text", "A longer description"],
             ["rrule",
               {},
               "recur",
@@ -99,9 +102,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
               {"tzid" : "America/Los_Angeles"},
               "date-time",
               "2014-11-05T09:00:00"
-            ],
-            ["summary", {}, "text", "Event summary"],
-            ["description", {}, "text", "A longer description"]
+            ]
           ],
           []
         ],
@@ -111,6 +112,7 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
             ["sequence", {}, "integer", 0],
             ["created", {}, "date-time", "2014-11-01T09:30:00Z"],
             ["last-modified", {}, "date-time", "2014-11-01T09:30:00Z"],
+            ["dtstamp", {}, "date-time", "2014-11-10T09:30:00Z"],
             ["recurrence-id",
               {"tzid" : "America/Los_Angeles"},
               "date-time",
@@ -121,7 +123,13 @@ Note: The event calendar does not implement all of [RFC 5545](https://tools.ietf
               "date-time",
               "2014-11-02T11:00:00"
             ],
-            ["summary", {}, "text", "Exception event"]
+            ["dtend",
+              {"tzid" : "America/Los_Angeles"},
+              "date-time",
+              "2014-11-02T12:00:00"
+            ],
+            ["summary", {}, "text", "Exception event"],
+            ["description", {}, "text", "Exception description"]
           ],
           []
         ]
